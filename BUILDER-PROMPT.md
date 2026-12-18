@@ -41,3 +41,25 @@ family, under the same pattern as blib and btk.
 6. **Stabilization gate.** Combining work in this repo follows the gate
    Robert set Dec 18: library/tooling (btk/blib) and language (blang)
    stabilize first.
+
+---
+
+## Build instructions — added Dec 18, 2026 (documentation only; no build run)
+## Toolchain
+CMake + Ninja for libuv, curl, libzmq, and gRPC; asio is header-only. gRPC is the heavy pin — it builds against protobuf and abseil (from bobtoolkit's line) and takes the longest.
+
+## Build order (against the pinned references)
+1. `libs/libuv` (the event-loop base). 2. `libs/asio` — header only, verify via its examples against the built libuv for comparison. 3. `libs/curl`. 4. `libs/libzmq`. 5. `libs/grpc` last, against protobuf + abseil. 6. `libs/omnimesh` — the in-house line, by its own project instructions.
+
+## Entry points
+Per library: `cmake -S . -B build -G Ninja && ninja -C build`; gRPC via its CMake superbuild options (`-DgRPC_BUILD_TESTS=ON` for verification).
+
+## Verification a builder runs first
+1. Pin audit against .gitmodules and registry §8. 2. Each library's own test suite green. 3. Loopback round-trips only — no external network in verification: HTTP via curl against a local server, a ZeroMQ ping/pong, a gRPC hello-world on localhost.
+
+**Standing constraints on any future build:** the pinned references are
+read-only inputs — never edit inside a submodule; all combined code lands in
+this repo's own tree. Licences are load-bearing: record provenance per
+component before absorbing anything. Any failure stops and is reported;
+nothing is claimed built on the strength of a command merely having run —
+verification output is the evidence.
