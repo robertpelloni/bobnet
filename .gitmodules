@@ -1,0 +1,18 @@
+[submodule "libs/asio"]
+	path = libs/asio
+	url = https://github.com/chriskohlhoff/asio.git
+[submodule "libs/libuv"]
+	path = libs/libuv
+	url = https://github.com/libuv/libuv.git
+[submodule "libs/curl"]
+	path = libs/curl
+	url = https://github.com/curl/curl.git
+[submodule "libs/libzmq"]
+	path = libs/libzmq
+	url = https://github.com/zeromq/libzmq.git
+[submodule "libs/grpc"]
+	path = libs/grpc
+	url = https://github.com/grpc/grpc.git
+[submodule "libs/omnimesh"]
+	path = libs/omnimesh
+	url = https://github.com/robertpelloni/omnimesh.git
